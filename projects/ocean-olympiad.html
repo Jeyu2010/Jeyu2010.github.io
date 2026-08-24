@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Olympiad — Jeyu Song</title>
+  <meta name="description" content="2024 Youth Ocean Olympiad — Antarctic Ocean Award and Golden Bell quiz runner-up. A simulation of how much wave energy a corner absorbs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- NOTE: paths are ../ because this file lives in /projects -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Jeyu Song</a>
+      <nav>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Project header ===== -->
+  <section class="proj-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← All activities</a>
+      <h1>Ocean Olympiad</h1>
+      <p class="dates">2024 Youth Ocean Olympiad · Korea Ocean Foundation &amp; KIOST</p>
+      <p class="status">Antarctic Ocean Award · Golden Bell quiz runner-up</p>
+
+      <p class="question">
+        How much wave energy does a corner absorb when the sea hits it?
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+
+      <p>
+        The Youth Ocean Olympiad is a national marine-science competition run by the
+        Korea Ocean Foundation and the Korea Institute of Ocean Science &amp; Technology
+        (KIOST). I reached the finals camp (August 8–11, 2024), where I won the Antarctic
+        Ocean Award and finished runner-up (차상) in the Golden Bell quiz.
+      </p>
+
+      <!-- ---------- Prize ---------- -->
+      <h2>The Prize</h2>
+      <p>
+        The <strong>Antarctic Ocean Award</strong> — given for exceptional inquiry and
+        creativity at the 2024 Youth Ocean Olympiad — signed by the President of Korea
+        Maritime and Ocean University, with prize money of <strong>₩500,000</strong>
+        (paid after tax) from the Korea Ocean Foundation.
+      </p>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-award.png" alt="Antarctic Ocean Award certificate from the 2024 Youth Ocean Olympiad, with the ₩500,000 prize">
+        <figcaption>The Antarctic Ocean Award certificate, with the ₩500,000 prize.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-medal.jpg" alt="Antarctic Ocean Award gold medal engraved with a humpback whale and '2024 Youth Ocean Olympiad'">
+        <figcaption>The Antarctic Ocean Award medal — 2024 Youth Ocean Olympiad.</figcaption>
+      </figure>
+
+      <!-- ---------- Golden Bell quiz ---------- -->
+      <h2>The Golden Bell Quiz</h2>
+      <p>
+        The Olympiad also holds a rapid-fire marine-science quiz in the style of the
+        Korean TV show <em>Challenge! Golden Bell</em>, where students answer question
+        after question until only a few are left standing. I finished
+        <strong>runner-up (차상)</strong>, with the prize awarded as a bundle of Korean
+        culture gift certificates (문화상품권).
+      </p>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-golden-bell.jpg" alt="Golden Bell quiz award: an envelope reading '2024 Youth Ocean Olympiad — Quiz Competition — 차상 (runner-up)' above a stack of ₩10,000 Korean culture gift certificates">
+        <figcaption>The Golden Bell quiz award — runner-up (차상) — and its prize of culture gift certificates, 2024 Youth Ocean Olympiad.</figcaption>
+      </figure>
+
+      <!-- ---------- The project ---------- -->
+      <h2>My Project — Corner Wave-Energy Absorption</h2>
+      <p>
+        My winning entry asked a simple question with a real answer: when ocean waves
+        strike a two-walled corner, how much of their energy does the corner soak up?
+      </p>
+      <p>
+        To find out, I built a 2D finite-difference (FDTD) simulation. Instead of a
+        clean sine wave, the incoming wavefield is reconstructed from a <strong>real
+        ocean spectrum</strong> — NDBC buoy data — so it's a realistic mix of many
+        frequencies at once. The waves travel across the domain toward an
+        adjustable-angle corner with partially absorbing walls, and a perfectly matched
+        layer around the edges lets waves leave cleanly without bouncing back. The model
+        then measures the energy absorbed into the corner by integrating the power flux
+        into its walls over the whole run. By sweeping the corner angle, it shows how the
+        geometry changes how much wave energy the corner absorbs.
+      </p>
+      <div class="links">
+        <a class="btn" href="https://github.com/Jeyu2010/corner-waves">Code on GitHub</a>
+      </div>
+
+      <a class="back" href="../index.html#work">← All activities</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="wrap">
+      <a href="mailto:jeyus2010@gmail.com">jeyus2010@gmail.com</a>
+      <a href="https://github.com/Jeyu2010">GitHub</a>
+      <a href="https://www.instagram.com/jeyu.song/">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

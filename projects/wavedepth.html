@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaveDepth — Jeyu Song</title>
+  <meta name="description" content="Inferring water depth from surface wave behavior — research and iOS app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- NOTE: paths are ../ because this file lives in /projects -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Jeyu Song</a>
+      <nav>
+        <a href="../index.html#work">Work</a>
+        <a href="../academics.html">Academics</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Project header ===== -->
+  <section class="proj-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← All work</a>
+      <h1>WaveDepth</h1>
+      <p class="dates">2024 – 2025</p>
+      <p class="status">Paper under review at IJHSR · App live on the App Store</p>
+
+      <p class="question">
+        Can you tell how deep the water is just from how the waves move across the surface?
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+
+      <!-- Link row -->
+      <div class="links">
+        <a class="btn" href="https://apps.apple.com/us/app/wavedepth-water-depth/id6772790376" target="_blank" rel="noopener">App Store</a>
+        <a class="btn" href="https://github.com/Jeyu2010/wave-shoaling">GitHub — shoaling sim</a>
+        <a class="btn" href="#">Colab</a>
+        <a class="btn" href="../assets/docs/wavedepth-paper.docx">Paper (DOCX)</a>
+      </div>
+
+      <p>
+        As a wave travels from deep water into the shallows it <strong>shoals</strong> —
+        it slows down, shortens, and grows taller. Linear wave theory ties that growth in
+        wave height directly to the water depth, through the dispersion relation and the
+        conservation of wave energy flux. So if you can watch how much a wave's height
+        changes as it moves toward the beach, together with its period, you can work
+        backward to the depth beneath it — and repeating that across the surf zone
+        reconstructs a one-dimensional seabed profile.
+      </p>
+      <p>
+        That matters because measuring nearshore depth today usually means ship-mounted
+        sonar, in-water surveys, or specialized bathymetric cameras — none of them handy
+        when you just want a quick read for beach safety or small-boat navigation. This
+        method needs only what a person on the shore or in a boat can already observe.
+      </p>
+
+      <!-- Paper -->
+      <h2>Paper</h2>
+      <figure>
+        <a href="../assets/docs/wavedepth-paper.docx">
+          <img src="../assets/img/wavedepth-paper-header.png" alt="First page of the paper: Determining the Depth of Seabeds Near Shore Using Wave Characteristics — title, author, abstract, and keywords">
+        </a>
+        <figcaption>
+          &ldquo;Determining the Depth of Seabeds Near Shore Using Wave Characteristics.&rdquo;
+          <a href="../assets/docs/wavedepth-paper.docx">Read the full paper (DOCX)</a>.
+        </figcaption>
+      </figure>
+
+      <p>
+        Under the assumptions of linear, narrow-band shoaling, I combined the surface-wave
+        dispersion relation with conservation of energy flux to solve for the dimensionless
+        quantity <em>kh</em> (wavenumber &times; depth) directly from the measured change in
+        wave amplitude. Once <em>kh</em> and the wave period are known, the local depth
+        follows in closed form — no wavelength measurement and no computationally heavy
+        inversion required.
+      </p>
+
+      <h2>The App</h2>
+      <p>
+        To put the method in someone's hand at the shoreline, I built
+        <strong>WaveDepth</strong>, an iOS app now live on the App Store. The trick is how
+        it measures the waves: you use a floating <strong>reference ball</strong> — an
+        ordinary ball like a tennis ball works fine. You photograph it first so the app
+        learns its color, then enter its real diameter (say, 0.22&nbsp;m). That known size
+        is the app's ruler.
+      </p>
+      <p>
+        Then you throw the ball into the surf and film the waves. The app tracks the
+        colored ball as it bobs up and down on the surface, and because it knows the ball's
+        true diameter, it can convert the on-screen motion into real distances — reading
+        off the wave's height and period directly. As the waves shoal toward shore that
+        bobbing changes, and the app runs the paper's inversion backward to estimate the
+        seabed depth profile. If you already have measurements, a manual mode lets you type
+        in the period and wave heights and get the depth profile straight away.
+      </p>
+      <figure>
+        <img src="../assets/img/wavedepth-app.png" alt="WaveDepth on the App Store: three screens — the home screen explaining wave shoaling, registering a reference ball by photographing it and entering its diameter, and filming the waves while recording">
+        <figcaption>
+          WaveDepth on the App Store — register a reference ball, film the waves, and the
+          app tracks the ball's motion to measure them for you.
+        </figcaption>
+      </figure>
+      <div class="links">
+        <a class="btn" href="https://apps.apple.com/us/app/wavedepth-water-depth/id6772790376" target="_blank" rel="noopener">Download on the App Store</a>
+      </div>
+
+      <h2>Verifying the Method</h2>
+      <p>
+        To test the theory, I ran the inversion against SWASH — a nonlinear,
+        non-hydrostatic wave model — using two wave periods (T&nbsp;=&nbsp;8&nbsp;s and
+        13&nbsp;s) over the same 150&nbsp;m-deep cross-shore profile. Fed exact
+        linear-theory amplitudes, the inversion is mathematically exact — essentially zero
+        error at every point. Against full SWASH waves the error grows, especially at the
+        longer period, driven by nonlinear wave-wave interactions, spectral energy
+        redistribution, and breaking — exactly the effects that linear shoaling theory
+        leaves out.
+      </p>
+      <figure>
+        <img src="../assets/img/wavedepth-swash.png" alt="SWASH depth-inversion verification for T=13s: three stacked panels showing true bathymetry with the valid zone, normalized wave amplitude against linear-shoaling theory, and recovered depth against true depth">
+        <figcaption>
+          SWASH verification, T&nbsp;=&nbsp;13&nbsp;s. <strong>Top:</strong> true bathymetry
+          and the zone where the inversion is valid. <strong>Middle:</strong> normalized
+          wave amplitude <em>A(x)/A</em><sub>s</sub> — linear-shoaling theory vs. the SWASH
+          broadband and bandpass signals. <strong>Bottom:</strong> recovered depth vs. true
+          depth; the linear&nbsp;<em>K</em><sub>s</sub> test is exact (RMSE&nbsp;≈&nbsp;0&nbsp;m),
+          while the full SWASH runs land near 3.4&nbsp;m.
+        </figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr><th>Test case</th><th>RMSE (valid zone)</th><th>Mean rel. error</th><th>Within 5%</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="4">T = 8 s</td></tr>
+            <tr><td>Linear <em>K</em><sub>s</sub> (algorithm test)</td><td>~0.001 m</td><td>0.0%</td><td>119 / 119</td></tr>
+            <tr><td>SWASH broadband</td><td>~0.78 m</td><td>18.0%</td><td>62 / 101</td></tr>
+            <tr><td>SWASH bandpass &plusmn;25% f&#8320;</td><td>~1.05 m</td><td>21.4%</td><td>14 / 121</td></tr>
+            <tr class="group"><td colspan="4">T = 13 s</td></tr>
+            <tr><td>Linear <em>K</em><sub>s</sub> (algorithm test)</td><td>~0.000 m</td><td>0.0%</td><td>351 / 351</td></tr>
+            <tr><td>SWASH broadband</td><td>~3.43 m</td><td>41.2%</td><td>7 / 278</td></tr>
+            <tr><td>SWASH bandpass &plusmn;25% f&#8320;</td><td>~3.41 m</td><td>38.6%</td><td>9 / 265</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The exact linear-<em>K</em><sub>s</sub> cases confirm the algorithm itself is
+        correct; the SWASH cases show how far real, nonlinear seas depart from the linear
+        assumption.
+      </p>
+      <div class="links">
+        <a class="btn" href="https://github.com/Jeyu2010/wave-shoaling" target="_blank" rel="noopener">Verification code on GitHub</a>
+      </div>
+
+      <h2>Where It Stands</h2>
+      <p>
+        The method gives useful first-order depth estimates from simple, low-cost
+        measurements, but it rests on linear, narrow-band assumptions: as waves approach
+        breaking the nonlinearity grows and the energy-flux assumption weakens, and errors
+        in the measured heights and periods carry through to the depth. The results are
+        best treated as a fast approximation rather than a replacement for a detailed
+        bathymetric survey. The next step is a field test — comparing the app's estimates
+        against real depth measurements from beach video to see how well the linear
+        assumptions hold in practice. The paper is currently under review at IJHSR.
+      </p>
+
+      <a class="back" href="../index.html#work">← All work</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="wrap">
+      <a href="mailto:jeyus2010@gmail.com">jeyus2010@gmail.com</a>
+      <a href="https://github.com/Jeyu2010">GitHub</a>
+      <a href="https://www.instagram.com/jeyu.song/">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

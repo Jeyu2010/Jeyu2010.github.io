@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patent (Smart Light) — Jeyu Song</title>
+  <meta name="description" content="Patent pending: automatic lighting control via entry/exit detection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- NOTE: paths are ../ because this file lives in /projects -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Jeyu Song</a>
+      <nav>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Project header ===== -->
+  <section class="proj-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← All activities</a>
+      <h1>Patent (Smart Light)</h1>
+      <p class="status">Sole inventor · Patent pending</p>
+
+      <p class="question">
+        Can a light know whether you are coming or going — and switch itself
+        off when the room is empty?
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+
+      <p>
+        Smart Light counts people through a doorway. A sensor reads each entry
+        as an odd count and each exit as an even count — turning the light
+        <strong>on</strong> for odd and <strong>off</strong> for even. Unlike a
+        standard motion sensor, it keeps the light on while you sit still, and
+        shuts it off automatically once the last person leaves.
+      </p>
+
+      <!-- Prototype photos -->
+      <figure>
+        <img src="../assets/img/patent-smart-light.jpg" alt="Smart Light prototype: micro:bit and wiring in a cardboard housing">
+        <figcaption>The prototype — a micro:bit and sensor wiring in a cardboard housing.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/img/patent-sensor.jpg" alt="Back of the prototype showing the sensor module and three-wire connection">
+        <figcaption>Back of the housing: the detection sensor and its three-wire connection.</figcaption>
+      </figure>
+
+      <!-- ===== Translated & summarized competition sheet ===== -->
+      <h2>Invention Summary</h2>
+      <p class="note" style="margin: 0 0 24px;">
+        Translated and condensed from the original Korean science-invention
+        competition summary sheet (shown in full at the bottom).
+      </p>
+
+      <h3>Motivation</h3>
+      <p>
+        People constantly forget to switch off the light when they leave a room.
+        Lights left on while you step out — or leave the house — waste a lot of
+        energy. Smart Light was designed to remove that habit-dependent waste.
+      </p>
+
+      <h3>How It Works</h3>
+      <p>
+        A sensor at the doorway counts each pass-through. Walking <em>in</em>
+        registers an odd count and turns the light on; walking <em>out</em>
+        registers an even count and turns it off. Because it tracks entries and
+        exits rather than live motion, the light stays on even when you're
+        sitting still.
+      </p>
+
+      <h3>Principle &amp; Originality</h3>
+      <p>
+        Ordinary motion sensors switch off the moment you stop moving, which
+        makes them poor for study rooms or bedrooms. Smart Light keeps the light
+        on for as long as someone is in the room and turns it off by itself when
+        they leave — no manual switching. Its honest limitations: with two or
+        more people the even/odd count can turn the light off at the wrong time,
+        it may switch on when it's already bright out, and it would need to be
+        turned off for sleep. Proposed fixes include a light sensor that
+        suppresses it when enough daylight enters, a bedtime/wake-up schedule,
+        and a cover or hold button to lock the current on/off state.
+      </p>
+
+      <h3>Prior Research</h3>
+      <p>
+        Searches of patent-information services and the National Science Museum
+        turned up no similar existing product.
+      </p>
+
+      <h3>Expected Impact</h3>
+      <p>
+        Cuts unnecessary electricity use — a small, practical way to save energy.
+        The build is cheap (one or two sensors) and easy to install, so it could
+        be made affordable and unobtrusive for anyone. It's an especially good
+        fit for the growing number of single-person households, and for
+        frequently solo spaces like a personal room or bathroom, where lights
+        ahead of you switch on and lights behind you switch off as you move
+        between rooms.
+      </p>
+
+      <!-- Original sheet for reference -->
+      <h2>Original Summary Sheet</h2>
+      <figure>
+        <img src="../assets/img/patent-summary.png" alt="Original handwritten Korean science-invention competition summary sheet for Smart Light, with in/out detection diagrams">
+        <figcaption>The original competition summary sheet, including the entry/exit (in / out, odd / even) detection diagram.</figcaption>
+      </figure>
+
+      <a class="back" href="../index.html#work">← All activities</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="wrap">
+      <a href="mailto:jeyus2010@gmail.com">jeyus2010@gmail.com</a>
+      <a href="https://github.com/Jeyu2010">GitHub</a>
+      <a href="https://www.instagram.com/jeyu.song/">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
