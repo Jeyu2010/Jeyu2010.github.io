@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LG AI Youth Camp — Jeyu Song</title>
+  <meta name="description" content="LG AI Youth Camp — selected from 1,329 applicants (13:1). Team Green Code built 'Smiling Tomato', an on-device CNN app that diagnoses tomato-plant disease from a photo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <!-- NOTE: paths are ../ because this file lives in /projects -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Jeyu Song</a>
+      <nav>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Project header ===== -->
+  <section class="proj-head">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← All activities</a>
+      <h1>LG AI Youth Camp</h1>
+      <p class="dates">2nd cohort · Seoul National University &times; LG Discovery Lab</p>
+      <p class="status">Selected from 1,329 applicants · 13&#8202;:&#8202;1</p>
+
+      <p class="question">
+        Can a single photo tell you whether a plant is sick — and what's wrong with it?
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+
+      <p>
+        The <strong>LG AI Youth Camp</strong> is a national artificial-intelligence program
+        for Korean students, run by <strong>LG Discovery Lab</strong> with
+        <strong>Seoul National University</strong>. Getting in is the hard part:
+        <strong>1,329 students applied for just 100 places — a 13-to-1 admission ratio</strong>,
+        and I was one of the hundred selected.
+      </p>
+
+      <!-- ---------- The camp ---------- -->
+      <h2>Inside the Camp</h2>
+      <p>
+        The camp ran for about ten weeks, combining an in-person training session at Seoul
+        National University with weekly online mentoring. We opened with a
+        <strong>design-thinking workshop</strong> on framing a real problem before jumping
+        to a solution, followed by technical lectures — one tracing the history of AI and
+        the systems behind ChatGPT and AlphaFold&nbsp;2, and one from LG's
+        EXAONE lab on generative AI and LG's own large language model,
+        <strong>EXAONE</strong>. Alumni from the first cohort mentored our teams, and the
+        program closed with final project presentations at <strong>LG Science Park</strong>.
+      </p>
+      <figure>
+        <img src="../assets/img/lgai-team.jpg" alt="Jeyu Song and his three teammates in camp tracksuits, standing in front of their project poster at the LG AI Youth Camp" style="max-width:605px; margin-inline:auto;">
+        <figcaption>Team Green Code at the LG AI Youth Camp, in front of our project board.</figcaption>
+      </figure>
+
+      <!-- ---------- The project ---------- -->
+      <h2>My Team's Project — Smiling Tomato</h2>
+      <p>
+        My team (Team 6, <strong>Green Code</strong>) built <strong>Smiling Tomato</strong>,
+        an AI &ldquo;plant diary&rdquo; web app for people growing tomatoes. You photograph
+        a tomato leaf and an on-device AI decides whether the plant is healthy or diseased;
+        a language model (Google's <strong>Gemini</strong>) then explains the disease's
+        cause, symptoms, and treatment; and each check is saved to a dated growth diary so
+        you can follow a plant's health over time. It also bundles in growing tips, quizzes,
+        and information on the most common tomato diseases.
+      </p>
+      <p>
+        The diagnosis engine is an image classifier — a <strong>CNN</strong> — we trained
+        with Google's <strong>Teachable Machine</strong> on roughly
+        <strong>9,900 labeled tomato-leaf images</strong> from Kaggle: about 1,100 per
+        category, deliberately kept equal across healthy and diseased leaves so the model
+        wouldn't become biased, and split 10&#8202;:&#8202;1 between training and validation.
+        Because the model runs <strong>on-device</strong>, the app can diagnose a leaf even
+        with no internet connection. We built the app itself in <strong>Vue.js</strong> as a
+        single-page app with five components — the image classifier, a calendar/diary, a
+        quiz, and two disease-information views.
+      </p>
+      <figure>
+        <img src="../assets/img/lgai-poster.jpg" alt="Final project poster for 'Smiling Tomato' by Team Green Code: an AI tomato plant-diary app, covering its purpose, core features (on-device CNN disease diagnosis, Gemini LLM explanations, a growth diary), implementation with Teachable Machine and Vue.js, expected impact, and future vision">
+        <figcaption>
+          Our final project poster — Team Green Code's &ldquo;Smiling Tomato.&rdquo;
+        </figcaption>
+      </figure>
+
+      <a class="back" href="../index.html#work">← All activities</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="wrap">
+      <a href="mailto:jeyus2010@gmail.com">jeyus2010@gmail.com</a>
+      <a href="https://github.com/Jeyu2010">GitHub</a>
+      <a href="https://www.instagram.com/jeyu.song/">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
