@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WaveDepth — Jeyu Song</title>
-  <meta name="description" content="Inferring water depth from surface wave behavior — research and iOS app.">
+  <meta name="description" content="Inferring water depth from surface wave behavior — two research projects and an iOS app.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -18,9 +18,6 @@
     <div class="wrap">
       <a class="brand" href="../index.html">Jeyu Song</a>
       <nav>
-        <a href="../index.html#work">Work</a>
-        <a href="../academics.html">Academics</a>
-        <a href="../about.html">About</a>
       </nav>
     </div>
   </header>
@@ -28,10 +25,10 @@
   <!-- ===== Project header ===== -->
   <section class="proj-head">
     <div class="wrap">
-      <a class="back" href="../index.html#work">← All work</a>
+      <a class="back" href="../index.html#work">← All activities</a>
       <h1>WaveDepth</h1>
-      <p class="dates">2024 – 2025</p>
-      <p class="status">Paper under review at IJHSR · App live on the App Store</p>
+      <p class="dates">2024 – present</p>
+      <p class="status">Paper I under review at IJHSR · Paper II in progress · App live on the App Store</p>
 
       <p class="question">
         Can you tell how deep the water is just from how the waves move across the surface?
@@ -43,11 +40,30 @@
   <section style="padding-top:0;">
     <div class="wrap">
 
+      <!-- Maker video (covers WaveDepth I and II). To add it, uncomment and paste the
+           YouTube video ID in place of VIDEO_ID:
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                title="WaveDepth maker video" loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowfullscreen></iframe>
+      </div>
+      -->
+
+      <p class="jump">
+        On this page: <a href="#wavedepth-1">WaveDepth I</a> · <a href="#wavedepth-2">WaveDepth II</a>
+      </p>
+
+      <!-- ================= WaveDepth I ================= -->
+      <div class="part" id="wavedepth-1">
+        <p class="eyebrow">Part I · 2024 – 2025</p>
+        <h2>WaveDepth I — Depth from Wave Shoaling</h2>
+      </div>
+
       <!-- Link row -->
       <div class="links">
         <a class="btn" href="https://apps.apple.com/us/app/wavedepth-water-depth/id6772790376" target="_blank" rel="noopener">App Store</a>
         <a class="btn" href="https://github.com/Jeyu2010/wave-shoaling">GitHub — shoaling sim</a>
-        <a class="btn" href="#">Colab</a>
         <a class="btn" href="../assets/docs/wavedepth-paper.docx">Paper (DOCX)</a>
       </div>
 
@@ -68,7 +84,7 @@
       </p>
 
       <!-- Paper -->
-      <h2>Paper</h2>
+      <h3>Paper</h3>
       <figure>
         <a href="../assets/docs/wavedepth-paper.docx">
           <img src="../assets/img/wavedepth-paper-header.png" alt="First page of the paper: Determining the Depth of Seabeds Near Shore Using Wave Characteristics — title, author, abstract, and keywords">
@@ -88,7 +104,7 @@
         inversion required.
       </p>
 
-      <h2>The App</h2>
+      <h3>The App</h3>
       <p>
         To put the method in someone's hand at the shoreline, I built
         <strong>WaveDepth</strong>, an iOS app now live on the App Store. The trick is how
@@ -117,7 +133,7 @@
         <a class="btn" href="https://apps.apple.com/us/app/wavedepth-water-depth/id6772790376" target="_blank" rel="noopener">Download on the App Store</a>
       </div>
 
-      <h2>Verifying the Method</h2>
+      <h3>Verifying the Method</h3>
       <p>
         To test the theory, I ran the inversion against SWASH — a nonlinear,
         non-hydrostatic wave model — using two wave periods (T&nbsp;=&nbsp;8&nbsp;s and
@@ -165,7 +181,7 @@
         <a class="btn" href="https://github.com/Jeyu2010/wave-shoaling" target="_blank" rel="noopener">Verification code on GitHub</a>
       </div>
 
-      <h2>Where It Stands</h2>
+      <h3>Where It Stands</h3>
       <p>
         The method gives useful first-order depth estimates from simple, low-cost
         measurements, but it rests on linear, narrow-band assumptions: as waves approach
@@ -177,7 +193,135 @@
         assumptions hold in practice. The paper is currently under review at IJHSR.
       </p>
 
-      <a class="back" href="../index.html#work">← All work</a>
+      <!-- ================= WaveDepth II ================= -->
+      <div class="part" id="wavedepth-2">
+        <p class="eyebrow">Part II · In progress</p>
+        <h2>WaveDepth II — Depth Without a Reference Point</h2>
+      </div>
+
+      <p>
+        Following my original WaveDepth research, I ran field experiments and numerical
+        simulations to investigate its limitations and develop a more practical and
+        accurate alternative.
+      </p>
+      <p>
+        The original model estimated depth from changes in wave amplitude using
+        conservation of wave-energy flux. But it needed a <strong>reference point</strong>:
+        the place where waves begin to shoal, or grow taller. Misidentifying that point
+        could throw off every prediction after it.
+      </p>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/Jeyu2010/WaveDepth-2-simulations" target="_blank" rel="noopener">GitHub — WaveDepth II simulations</a>
+      </div>
+
+      <h3>Field Test</h3>
+      <p>
+        To test the original method on a real beach, I set three 3-meter poles in a line
+        perpendicular to the shoreline, filmed the passing waves with a drone, and measured
+        wave amplitudes and periods with <strong>Tracker</strong> video-analysis software.
+        Using the first pole as the reference, the original method's depth errors at the
+        other two poles were <strong>6.85%</strong> and <strong>27.99%</strong>: its
+        accuracy was inconsistent in real conditions.
+      </p>
+      <figure>
+        <img src="../assets/img/wavedepth2-field.jpg" alt="Three tall striped measuring poles being planted upright in the sand on weighted base plates, with the sea and a clear blue sky behind" loading="lazy" style="max-width:520px; margin-inline:auto;">
+        <figcaption>Setting up the three 3-meter poles on the beach before filming the waves.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/wavedepth2-tracker.jpg" alt="Tracker video-analysis software with drone footage of three poles standing in the surf, colored tracking marks on each pole, and plots of the tracked water position over 45 seconds for the left and right poles" loading="lazy">
+        <figcaption>
+          Measuring the waves in Tracker: the water level at each pole is tracked frame by
+          frame through the drone footage (left), giving its motion over time (right).
+        </figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Pole</th>
+              <th class="num">Measured depth</th>
+              <th class="num">Effective amplitude</th>
+              <th class="num">Predicted depth</th>
+              <th class="num">Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Right (reference)</td><td class="num">1.799 m</td><td class="num">0.189 m</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>Middle</td><td class="num">1.655 m</td><td class="num">0.182 m</td><td class="num">2.118 m</td><td class="num"><span class="score">27.99%</span></td></tr>
+            <tr><td>Left</td><td class="num">1.497 m</td><td class="num">0.194 m</td><td class="num">1.599 m</td><td class="num"><span class="score">6.85%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Original WaveDepth method on the field data, wave period 7.9&nbsp;s. The right pole is
+        the reference input, so it has no independent prediction.
+      </p>
+
+      <h3>Three New Models</h3>
+      <p>
+        I then developed three new models that need <strong>no reference point</strong>.
+        They use only a floating ball, tracked on video, to estimate the wave's speed and
+        wavelength and, where the theory needs it, the wave's height. From those, the
+        dispersion relation gives the water depth directly.
+      </p>
+      <p>
+        Each model is built on a different wave theory. From simplest to most complex:
+        <strong>linear theory</strong>, <strong>cnoidal theory</strong>, and nonlinear
+        <strong>stream-function theory</strong>. The new linear method and the original
+        WaveDepth both rest on linear wave physics, but they use different procedures and
+        different measurements.
+      </p>
+
+      <h3>Testing in SWASH</h3>
+      <p>
+        To compare the methods, I simulated irregular <strong>JONSWAP</strong> waves in
+        SWASH over a beach profile reconstructed from my field depth measurements, then ran
+        every method on the simulated waves.
+      </p>
+      <figure>
+        <img src="../assets/img/wavedepth2-swash.png" alt="Chart of water depth against distance for the JONSWAP beach simulation: the true depth is flat at 1.8 m then slopes down after 50 m; the old linear-shoaling estimate swings well above the true depth on the slope, while the three new ball-tracking methods follow the slope more closely, with linear dispersion closest" loading="lazy">
+        <figcaption>
+          True depth vs. recovered depth in the JONSWAP simulation. Dots are single waves;
+          lines are 2.5&nbsp;m-bin medians. The shaded band is the shoaling region, from
+          the start of the slope to the breaking point; R, M and L mark the three pole
+          positions.
+        </figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr><th>Method</th><th>Needs a reference point?</th><th class="num">Mean depth error</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Original WaveDepth (linear shoaling)</td><td>Yes</td><td class="num">+27%</td></tr>
+            <tr><td>New linear dispersion</td><td>No</td><td class="num"><span class="score">+2%</span></td></tr>
+            <tr><td>New cnoidal theory</td><td>No</td><td class="num">−13%</td></tr>
+            <tr><td>New stream-function theory</td><td>No</td><td class="num">−10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Mean error over the shoaling region (slope start to breaking). Positive means the
+        method overestimates the depth, negative means it underestimates it.
+      </p>
+      <p>
+        All three new models beat the original. Under these conditions, linear dispersion
+        was the most accurate, even though stream-function theory is the most complete
+        nonlinear model. That is possibly due to error cancellation: on its own, linear
+        theory tends to overestimate depth, while the simulated waves push the estimates
+        the other way, so the two errors partly offset.
+      </p>
+
+      <h3>What's Next</h3>
+      <p>
+        Through further field experiments, I plan to find out whether stream-function
+        theory or linear dispersion is more reliable on a real beach. I've begun a research
+        manuscript I hope to submit in 2027, and I plan to release an improved WaveDepth
+        app on both Android and iOS to improve beach safety and reduce the risk of drowning.
+      </p>
+
+      <a class="back" href="../index.html#work">← All activities</a>
     </div>
   </section>
 
