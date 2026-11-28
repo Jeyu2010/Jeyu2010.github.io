@@ -84,6 +84,20 @@
         My winning entry asked a simple question with a real answer: when ocean waves
         strike a two-walled corner, how much of their energy does the corner soak up?
       </p>
+
+      <h3>The Idea</h3>
+      <p>
+        Seawalls take a constant pounding from the sea. If piezoelectric elements were
+        built into the wall's face, each wave impact would stress them and generate
+        electricity. That turns the wall's shape into an energy question: which shape
+        captures the most wave energy?
+      </p>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-idea.jpg" alt="Diagram of a concrete seawall with piezoelectric elements embedded in its seaward face: incoming waves load the wall, the elements connect to an electrical output, and a caption reads wave impact, deformation and stress, piezoelectric conversion, electricity" loading="lazy">
+        <figcaption>The concept: wave impact → stress in the wall → piezoelectric conversion → electricity.</figcaption>
+      </figure>
+
+      <h3>The Simulation</h3>
       <p>
         To find out, I built a 2D finite-difference (FDTD) simulation. Instead of a
         clean sine wave, the incoming wavefield is reconstructed from a <strong>real
@@ -94,6 +108,43 @@
         then measures the energy absorbed into the corner by integrating the power flux
         into its walls over the whole run. By sweeping the corner angle, it shows how the
         geometry changes how much wave energy the corner absorbs.
+      </p>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-sim.jpg" alt="Simulated pressure field over a 200 by 200 meter domain: bands of wave crests and troughs travel from left to right into a 90-degree corner drawn in white, with an interference pattern forming inside the corner" loading="lazy" style="max-width:600px; margin-inline:auto;">
+        <figcaption>
+          A frame from the simulation: waves built from real buoy data travel left to right
+          into a 90° corner (white lines) and interfere inside it.
+        </figcaption>
+      </figure>
+
+      <h3>Results</h3>
+      <p>
+        I ran the same wavefield into corners from 30° to 180°, where 180° is a flat wall.
+        Sharper corners absorbed far more energy: the <strong>60° corner absorbed the
+        most</strong>, about <strong>2.2 times</strong> as much as a flat wall, with 90°
+        close behind. Past 90°, absorption dropped steadily as the corner opened up.
+      </p>
+      <figure>
+        <img src="../assets/img/ocean-olympiad-results.png" alt="Six plots of cumulative absorbed energy over 40 seconds, one for each corner angle from 30 to 180 degrees; every curve rises linearly, reaching 3030, 3302, 3276, 2421, 1751 and 1512 joules per meter respectively" loading="lazy">
+        <figcaption>Cumulative energy absorbed by the corner walls over the 40-second run, for each corner angle.</figcaption>
+      </figure>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr><th>Corner angle</th><th class="num">Absorbed energy (J/m)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>30°</td><td class="num">3,030</td></tr>
+            <tr><td>60°</td><td class="num"><span class="score">3,302</span></td></tr>
+            <tr><td>90°</td><td class="num">3,276</td></tr>
+            <tr><td>120°</td><td class="num">2,421</td></tr>
+            <tr><td>150°</td><td class="num">1,751</td></tr>
+            <tr><td>180° (flat wall)</td><td class="num">1,512</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Energy per meter of wall depth (the simulation is 2D), totaled over the full run.
       </p>
       <div class="links">
         <a class="btn" href="https://github.com/Jeyu2010/corner-waves">Code on GitHub</a>

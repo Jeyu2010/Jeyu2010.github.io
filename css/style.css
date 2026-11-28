@@ -255,6 +255,36 @@ figcaption { color: var(--muted); font-size: .88rem; margin-top: 8px; }
 
 .back { display: inline-block; margin: 8px 0 0; font-size: .95rem; }
 
+/* Multi-part project page (e.g. WaveDepth I / II) */
+.jump { color: var(--muted); font-size: .95rem; margin: 24px 0 0; }
+.part {
+  margin: 56px 0 8px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ocean-tint);
+  scroll-margin-top: 72px;   /* keep the heading clear of the sticky nav */
+}
+.jump + .part { margin-top: 28px; }
+.part h2 { font-size: 1.6rem; margin: 0; }
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ocean);
+}
+.wrap > h3 { font-size: 1.2rem; margin-top: 1.6em; }   /* body subheadings, not card titles */
+
+/* Responsive 16:9 video embed */
+.video {
+  aspect-ratio: 16 / 9;
+  margin: 28px 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ocean-tint);
+}
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
 /* ---------- Footer ---------- */
 footer {
   border-top: 1px solid var(--line);
