@@ -41,39 +41,50 @@
     <div class="wrap">
 
       <p>
-        Motion-sensing lights respond to movement, not to whether anyone is actually in
-        the room. They can switch off while you sit still, or stay on after everyone has
-        left. I designed Smart Light around a different idea: estimate <strong>how many
-        people are in the room</strong> by counting who enters and who exits.
+        Conventional motion-sensing lights respond to movement without necessarily
+        knowing whether anyone remains in a room. This can cause lights to turn off
+        while a person is sitting still or remain on unnecessarily after everyone has
+        left. I designed SmartLight around a different control mechanism: estimating
+        room occupancy by recording the number of people entering and exiting. Rather
+        than relying on continuous motion detection, SmartLight determines whether
+        illumination is needed based on the estimated number of occupants, improving
+        energy efficiency and convenience.
       </p>
       <p>
         It placed <strong>3rd at my school's science-invention competition</strong>, advanced
         to the <strong>national</strong> competition, and is now the subject of a
-        <strong>filed Korean patent</strong> (sole inventor), currently under review.
+        <strong>filed Korean patent</strong> (sole inventor).
       </p>
 
       <h2>The Design</h2>
       <p>
-        The full design combines doorway sensors, direction detection, and an occupancy
-        counter. Each entry adds one and each exit subtracts one. The light stays on while
-        the count is above zero and turns off when it returns to zero. The counter assumes
-        the room starts empty, so the main challenges left to solve are simultaneous
-        crossings, missed detections, and a wrong starting count.
+        The original design combines doorway sensors, direction detection, and an
+        occupancy counter. When a person enters the room, the counter increases by
+        one, and when a person exits, it decreases by one. The lights remain on as
+        long as the counter is greater than zero and automatically turn off when it
+        returns to zero. The system assumes that the room is initially empty when the
+        counter is initialized. Its reliability depends on accurately identifying the
+        direction of movement and recording each crossing. Simultaneous crossings,
+        missed detections, and incorrect initial occupancy counts are important
+        challenges to address in further development.
       </p>
 
       <h2>The Prototype</h2>
       <p>
-        As a proof of concept, I built a simplified version with an Arduino Uno, an
-        ultrasonic distance sensor, and an RGB LED. I simplified the detection because the
-        sensor was inconsistent: when an object moved across once, it often registered
-        several detections, which would throw off a count.
-      </p>
-      <p>
-        Instead, when something comes within 4&nbsp;cm, the LED turns on in white at a 75%
-        PWM duty cycle. Detection then pauses for three seconds, so one pass isn't read as
-        many, and the next detection turns the light off. This version worked as intended.
-        It doesn't count occupants yet, but it demonstrates the core automatic switching and
-        is a first step toward the full system.
+        During prototype development, I encountered a technical challenge with the
+        ultrasonic distance sensor. Its readings were inconsistent, occasionally
+        registering a single object passing in front of the sensor as multiple
+        detection events. This made accurate occupancy counting difficult. To address
+        this limitation and demonstrate the fundamental lighting control mechanism, I
+        implemented a simplified proof-of-concept prototype using an Arduino Uno, an
+        ultrasonic distance sensor, and an RGB LED. When an object is detected within
+        4 cm, the Arduino turns on the LED at a 75% PWM duty cycle. I introduced a
+        three-second cooldown period to prevent repeated detections from triggering
+        unintended switching. The next detection turns off the light. The simplified
+        prototype successfully operated as intended, demonstrating automatic lighting
+        control while identifying sensor reliability as an important area for further
+        development. A patent application for SmartLight has been filed and is
+        currently under review.
       </p>
 
       <!-- Prototype photo + code -->
@@ -104,23 +115,13 @@
         energy. Smart Light was designed to remove that habit-dependent waste.
       </p>
 
-      <h3>How It Works</h3>
-      <p>
-        A sensor at the doorway counts each pass-through. Walking <em>in</em>
-        registers an odd count and turns the light on; walking <em>out</em>
-        registers an even count and turns it off. Because it tracks entries and
-        exits rather than live motion, the light stays on even when you're
-        sitting still.
-      </p>
-
       <h3>Principle &amp; Originality</h3>
       <p>
         Ordinary motion sensors switch off the moment you stop moving, which
         makes them poor for study rooms or bedrooms. Smart Light keeps the light
         on for as long as someone is in the room and turns it off by itself when
-        they leave — no manual switching. Its honest limitations: with two or
-        more people the even/odd count can turn the light off at the wrong time,
-        it may switch on when it's already bright out, and it would need to be
+        they leave — no manual switching. Its honest limitations: it
+        may switch on when it's already bright out, and it would need to be
         turned off for sleep. Proposed fixes include a light sensor that
         suppresses it when enough daylight enters, a bedtime/wake-up schedule,
         and a cover or hold button to lock the current on/off state.
@@ -147,7 +148,7 @@
       <h2>Original Summary Sheet</h2>
       <figure>
         <img src="../assets/img/patent-summary.png" alt="Original handwritten Korean science-invention competition summary sheet for Smart Light, with in/out detection diagrams">
-        <figcaption>The original competition summary sheet, including the entry/exit (in / out, odd / even) detection diagram.</figcaption>
+        <figcaption>The original competition summary sheet, including the entry/exit detection diagram.</figcaption>
       </figure>
 
       <a class="back" href="../index.html#work">← All activities</a>
