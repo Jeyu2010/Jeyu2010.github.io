@@ -41,28 +41,54 @@
     <div class="wrap">
 
       <p>
-        Smart Light counts people through a doorway. A sensor reads each entry
-        as an odd count and each exit as an even count — turning the light
-        <strong>on</strong> for odd and <strong>off</strong> for even. Unlike a
-        standard motion sensor, it keeps the light on while you sit still, and
-        shuts it off automatically once the last person leaves.
+        Motion-sensing lights respond to movement, not to whether anyone is actually in
+        the room. They can switch off while you sit still, or stay on after everyone has
+        left. I designed Smart Light around a different idea: estimate <strong>how many
+        people are in the room</strong> by counting who enters and who exits.
       </p>
       <p>
         It placed <strong>3rd at my school's science-invention competition</strong>, advanced
         to the <strong>national</strong> competition, and is now the subject of a
-        <strong>filed Korean patent</strong> (sole inventor).
+        <strong>filed Korean patent</strong> (sole inventor), currently under review.
       </p>
 
-      <!-- Prototype photos -->
+      <h2>The Design</h2>
+      <p>
+        The full design combines doorway sensors, direction detection, and an occupancy
+        counter. Each entry adds one and each exit subtracts one. The light stays on while
+        the count is above zero and turns off when it returns to zero. The counter assumes
+        the room starts empty, so the main challenges left to solve are simultaneous
+        crossings, missed detections, and a wrong starting count.
+      </p>
+
+      <h2>The Prototype</h2>
+      <p>
+        As a proof of concept, I built a simplified version with an Arduino Uno, an
+        ultrasonic distance sensor, and an RGB LED. I simplified the detection because the
+        sensor was inconsistent: when an object moved across once, it often registered
+        several detections, which would throw off a count.
+      </p>
+      <p>
+        Instead, when something comes within 4&nbsp;cm, the LED turns on in white at a 75%
+        PWM duty cycle. Detection then pauses for three seconds, so one pass isn't read as
+        many, and the next detection turns the light off. This version worked as intended.
+        It doesn't count occupants yet, but it demonstrates the core automatic switching and
+        is a first step toward the full system.
+      </p>
+
+      <!-- Prototype photo + code -->
       <figure>
-        <img src="../assets/img/patent-smart-light.jpg" alt="Smart Light prototype: micro:bit and wiring in a cardboard housing">
-        <figcaption>The prototype — a micro:bit and sensor wiring in a cardboard housing.</figcaption>
+        <img src="../assets/img/smart-light-prototype.jpg" alt="Smart Light prototype: a small wooden model house with an ultrasonic sensor above the doorway and an LED near the roof, wired to an Arduino Uno, with a toy figure at the door">
+        <figcaption>The prototype — an ultrasonic sensor over the doorway and an LED, wired to an Arduino Uno.</figcaption>
       </figure>
 
       <figure>
-        <img src="../assets/img/patent-sensor.jpg" alt="Back of the prototype showing the sensor module and three-wire connection">
-        <figcaption>Back of the housing: the detection sensor and its three-wire connection.</figcaption>
+        <img src="../assets/img/smart-light-code.png" alt="Smart Light Arduino code in the Arduino IDE: it measures distance with the ultrasonic sensor and switches the LED on or off each time something passes within 4 cm" loading="lazy" style="max-width:600px; margin-inline:auto;">
+        <figcaption>The Arduino code: each time something passes within 4&nbsp;cm of the sensor, the light switches on or off.</figcaption>
       </figure>
+      <div class="links">
+        <a class="btn" href="https://github.com/Jeyu2010/Smart-Light-Code" target="_blank" rel="noopener">Smart Light code on GitHub</a>
+      </div>
 
       <!-- ===== Translated & summarized competition sheet ===== -->
       <h2>Invention Summary</h2>
