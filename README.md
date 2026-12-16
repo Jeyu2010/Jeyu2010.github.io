@@ -2,7 +2,7 @@
 
 Source for my personal website: **[jeyu2010.github.io](https://jeyu2010.github.io/)**
 
-I research nearshore wave dynamics and build measurement tools. I'm based in South Korea and originally from Iowa, USA.
+I research nearshore wave dynamics and build measurement tools.
 
 ## What's on the site
 
